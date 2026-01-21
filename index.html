@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sélénaïs Voyance - Tirage de Tarot</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #1a0033 0%, #2d1b4e 50%, #1a0033 100%);
+            color: #f0e6ff;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(138, 43, 226, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(75, 0, 130, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 0 60px;
+        }
+
+        h1 {
+            font-size: 3.5em;
+            color: #d4af37;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+            margin-bottom: 10px;
+            font-weight: 300;
+            letter-spacing: 3px;
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            color: #b8a9d4;
+            font-style: italic;
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            border-radius: 20px;
+            padding: 30px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(212, 175, 55, 0.6);
+            box-shadow: 0 10px 40px rgba(212, 175, 55, 0.2);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .card-icon {
+            font-size: 3em;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            color: #d4af37;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            text-align: center;
+            font-weight: 400;
+        }
+
+        .description {
+            color: #b8a9d4;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        .price {
+            font-size: 2em;
+            color: #d4af37;
+            text-align: center;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+
+        .paypal-button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #0070ba 0%, #1546a0 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .paypal-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(0, 112, 186, 0.4);
+        }
+
+        .features {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        .features li {
+            padding: 8px 0;
+            color: #e6d9ff;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .features li::before {
+            content: '✦';
+            position: absolute;
+            left: 0;
+            color: #d4af37;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 0 20px;
+            color: #8a7aa8;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5em;
+            }
+            
+            .cards-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>✨ Sélénaïs Voyance ✨</h1>
+            <p class="subtitle">Découvrez les secrets du Tarot de Marseille</p>
+        </header>
+
+        <div class="cards-container">
+            <!-- Carte 1: Oui ou Non -->
+            <div class="card">
+                <div class="card-content">
+                    <div class="card-icon">🔮</div>
+                    <h2>Question Directe</h2>
+                    <p class="description">Posez une question et obtenez une réponse claire avec le Tarot de Marseille</p>
+                    <ul class="features">
+                        <li>Réponse Oui ou Non</li>
+                        <li>Tirage immédiat</li>
+                        <li>Interprétation incluse</li>
+                    </ul>
+                    <div class="price">2€</div>
+                    <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank">
+                        <input type="hidden" name="cmd" value="_xclick">
+                        <input type="hidden" name="business" value="lephaynathalie@yahoo.fr">
+                        <input type="hidden" name="item_name" value="Tirage Tarot - Question Oui/Non">
+                        <input type="hidden" name="amount" value="2.00">
+                        <input type="hidden" name="currency_code" value="EUR">
+                        <button type="submit" class="paypal-button">💳 Payer avec PayPal</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Carte 2: Passé Présent Futur -->
+            <div class="card">
+                <div class="card-content">
+                    <div class="card-icon">🌙</div>
+                    <h2>Tirage 3 Cartes</h2>
+                    <p class="description">Explorez votre chemin avec le tirage Passé, Présent, Futur</p>
+                    <ul class="features">
+                        <li>3 cartes révélatrices</li>
+                        <li>Vision temporelle complète</li>
+                        <li>Analyse détaillée</li>
+                    </ul>
+                    <div class="price">4€</div>
+                    <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank">
+                        <input type="hidden" name="cmd" value="_xclick">
+                        <input type="hidden" name="business" value="lephaynathalie@yahoo.fr">
+                        <input type="hidden" name="item_name" value="Tirage Tarot - Passé Présent Futur">
+                        <input type="hidden" name="amount" value="4.00">
+                        <input type="hidden" name="currency_code" value="EUR">
+                        <button type="submit" class="paypal-button">💳 Payer avec PayPal</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>✨ Les tirages sont à titre divertissant et ne remplacent pas un conseil professionnel ✨</p>
+            <p style="margin-top: 10px;">© 2026 Sélénaïs Voyance - Tous droits réservés</p>
+        </footer>
+    </div>
+</body>
+</html>
