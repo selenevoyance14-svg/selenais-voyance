@@ -11,124 +11,239 @@
       background: linear-gradient(to right, #d4af37, #ffd700, #d4af37);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      background-clip: text;
     }
   </style>
 </head>
 <body class="bg-gradient-to-br from-purple-900 via-indigo-900 to-pink-900 min-h-screen text-white">
 
-  <!-- Page Accueil -->
-  <div id="home" class="container mx-auto px-4 py-10 text-center">
-    <h1 class="text-5xl md:text-6xl font-bold gradient-text mb-4">✨ Sélénaïs Voyance 🌙</h1>
-    <p class="text-xl text-purple-200 italic mb-8">Découvrez les secrets du Tarot de Marseille</p>
-
-    <button onclick="showPayment()" 
-      class="px-8 py-4 bg-gradient-to-r from-purple-500 to-pink-500 rounded-xl text-white font-bold text-lg hover:scale-105 transition">
-      Je commande
-    </button>
+<!-- ACCUEIL -->
+<div id="home" class="container mx-auto px-4 py-16">
+  <div class="text-right mb-4">
+    <button onclick="showAdmin()" class="text-xs text-white/30 hover:text-white/60">Admin</button>
+  </div>
+  
+  <div class="text-center">
+    <h1 class="text-5xl md:text-6xl font-bold gradient-text mb-6">
+      ✨ Sélénaïs Voyance ✨
+    </h1>
+    <p class="text-purple-200 italic mb-4">
+      Tirages du Tarot de Marseille – Guidance intuitive
+    </p>
+    <div class="text-sm text-purple-300 mb-12">
+      ⭐ 4.9/5 • 2,847 consultations • ✅ Réponse sous 24h
+    </div>
   </div>
 
-  <!-- Paiement -->
-  <div id="payment-section" class="hidden container mx-auto px-4 py-10 max-w-md text-center">
-    <h2 class="text-3xl font-bold mb-6">Paiement avant consultation</h2>
-    <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank">
+  <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+    <!-- OFFRE 1 -->
+    <div class="bg-white/10 backdrop-blur-lg rounded-2xl p-8 border-2 border-white/20 hover:scale-105 transition">
+      <div class="text-6xl mb-4 text-center">🔮</div>
+      <h2 class="text-2xl font-bold mb-2 text-center">Question Oui / Non</h2>
+      <p class="text-purple-200 mb-6 text-center text-sm">Une réponse claire à une question précise</p>
+      <div class="text-4xl font-bold text-yellow-300 mb-6 text-center">5 €</div>
+      <button onclick="openForm('Question Oui / Non', 5, '🔮')"
+        class="w-full py-3 rounded-xl bg-gradient-to-r from-purple-500 to-pink-500 font-bold">
+        Je commande
+      </button>
+    </div>
+
+    <!-- OFFRE 2 -->
+    <div class="bg-white/10 backdrop-blur-lg rounded-2xl p-8 border-2 border-white/20 hover:scale-105 transition">
+      <div class="text-6xl mb-4 text-center">🌙</div>
+      <h2 class="text-2xl font-bold mb-2 text-center">Tirage 3 Cartes</h2>
+      <p class="text-purple-200 mb-6 text-center text-sm">Passé – Présent – Futur</p>
+      <div class="text-4xl font-bold text-yellow-300 mb-6 text-center">10 €</div>
+      <button onclick="openForm('Tirage 3 Cartes', 10, '🌙')"
+        class="w-full py-3 rounded-xl bg-gradient-to-r from-purple-500 to-pink-500 font-bold">
+        Je commande
+      </button>
+    </div>
+
+    <!-- OFFRE 3 -->
+    <div class="bg-white/10 backdrop-blur-lg rounded-2xl p-8 border-2 border-yellow-400/50 hover:scale-105 transition relative">
+      <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-gradient-to-r from-yellow-400 to-orange-500 text-purple-900 px-4 py-1 rounded-full text-sm font-bold">
+        ⭐ POPULAIRE
+      </div>
+      <div class="text-6xl mb-4 text-center">✨</div>
+      <h2 class="text-2xl font-bold mb-2 text-center">Consultation Complète</h2>
+      <p class="text-purple-200 mb-6 text-center text-sm">Lecture approfondie et personnalisée</p>
+      <div class="text-4xl font-bold text-yellow-300 mb-6 text-center">20 €</div>
+      <button onclick="openForm('Consultation Complète', 20, '✨')"
+        class="w-full py-3 rounded-xl bg-gradient-to-r from-yellow-400 to-orange-500 text-purple-900 font-bold">
+        Je commande
+      </button>
+    </div>
+  </div>
+
+  <!-- AVIS CLIENTS -->
+  <div class="mt-16 max-w-6xl mx-auto">
+    <h2 class="text-3xl font-bold text-center mb-8 gradient-text">Avis de nos clients</h2>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="bg-white/10 backdrop-blur-lg rounded-2xl p-6 text-purple-200">
+        <p>✨ "Très clair et rapide ! J’ai eu ma réponse en moins de 24h." – Marie D.</p>
+      </div>
+      <div class="bg-white/10 backdrop-blur-lg rounded-2xl p-6 text-purple-200">
+        <p>🌙 "Consultation complète et personnalisée, je recommande !" – Luc T.</p>
+      </div>
+      <div class="bg-white/10 backdrop-blur-lg rounded-2xl p-6 text-purple-200">
+        <p>🔮 "Sélénaïs est très à l’écoute et ses tirages sont précis." – Sophie R.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="text-center text-purple-300 text-sm mt-16">
+    <p>✨ Les tirages sont à titre divertissant ✨</p>
+    <p class="mt-2">© 2026 Sélénaïs Voyance</p>
+  </footer>
+</div>
+
+<!-- FORMULAIRE -->
+<div id="form" class="hidden container mx-auto px-4 py-16 max-w-xl">
+  <button onclick="goHome()" class="mb-6 text-purple-200 hover:text-white">← Retour</button>
+
+  <div class="bg-white/10 backdrop-blur-lg rounded-2xl p-8">
+    <div class="text-center mb-8">
+      <div class="text-6xl mb-4" id="form-icon"></div>
+      <h2 class="text-3xl font-bold mb-2" id="offer-title"></h2>
+      <p class="text-purple-200">Prix : <span id="offer-price"></span> €</p>
+    </div>
+
+    <div class="bg-yellow-500/20 border border-yellow-500/30 rounded-lg p-4 mb-6">
+      <p class="text-yellow-100 text-sm">
+        ⚠️ <strong>Important :</strong> Vous devez effectuer le paiement PayPal avant de remplir le formulaire.
+      </p>
+    </div>
+
+    <!-- BOUTON PAYPAL -->
+    <form id="paypal-form" action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank" class="mb-6">
       <input type="hidden" name="cmd" value="_xclick">
-      <input type="hidden" name="business" value="tonemail@exemple.com">
-      <input type="hidden" name="item_name" value="Tirage Tarot">
-      <input type="hidden" name="amount" value="10.00">
+      <input type="hidden" name="business" value="lephaynathalie@yahoo.fr">
+      <input type="hidden" name="item_name" id="paypal-item">
+      <input type="hidden" name="amount" id="paypal-amount">
       <input type="hidden" name="currency_code" value="EUR">
-      <button type="button" onclick="paid()" 
-        class="w-full py-4 bg-blue-600 hover:bg-blue-700 rounded-xl font-bold text-white">
-        💳 Payer avec PayPal
+      <button type="submit" onclick="paid=true;" class="w-full px-6 py-4 bg-blue-600 text-white rounded-lg font-bold hover:bg-blue-700 transition">
+        💳 Payer <span id="paypal-price"></span>€ avec PayPal
+      </button>
+    </form>
+
+    <!-- FORMULAIRE DE CONTACT -->
+    <form id="contact-form" onsubmit="sendForm(event)" class="space-y-4 opacity-50 pointer-events-none">
+      <div>
+        <label class="block mb-1 text-purple-200">Prénom *</label>
+        <input id="prenom" required type="text"
+          class="w-full px-4 py-3 rounded-lg bg-white/20 border border-white/30 text-white placeholder-white/50"
+          placeholder="Ex : Nathalie">
+      </div>
+
+      <div>
+        <label class="block mb-1 text-purple-200">Email *</label>
+        <input id="email" required type="email"
+          class="w-full px-4 py-3 rounded-lg bg-white/20 border border-white/30 text-white placeholder-white/50"
+          placeholder="votre@email.com">
+      </div>
+
+      <div>
+        <label class="block mb-1 text-purple-200">Date de naissance *</label>
+        <input id="birthdate" required type="date"
+          class="w-full px-4 py-3 rounded-lg bg-white/20 border border-white/30 text-white">
+      </div>
+
+      <div>
+        <label class="block mb-1 text-purple-200">Votre question *</label>
+        <textarea id="question" required rows="4"
+          class="w-full px-4 py-3 rounded-lg bg-white/20 border border-white/30 text-white placeholder-white/50"
+          placeholder="Posez votre question au Tarot..."></textarea>
+      </div>
+
+      <div>
+        <label class="block mb-1 text-purple-200">Numéro de transaction PayPal *</label>
+        <input id="transaction" required type="text"
+          class="w-full px-4 py-3 rounded-lg bg-white/20 border border-white/30 text-white placeholder-white/50"
+          placeholder="Ex : 8XY12345ABC67890">
+        <p class="text-xs text-purple-300 mt-1">Vous le trouverez dans l'email de confirmation PayPal</p>
+      </div>
+
+      <button type="submit"
+        class="w-full py-4 rounded-xl bg-gradient-to-r from-purple-500 to-pink-500 font-bold">
+        📤 Envoyer ma demande
       </button>
     </form>
   </div>
+</div>
 
-  <!-- Formulaire Consultation -->
-  <div id="consultation-form" class="hidden container mx-auto px-4 py-10 max-w-md space-y-4">
-    <h2 class="text-3xl font-bold mb-6">Formulaire de consultation</h2>
-
-    <div>
-      <label class="block text-purple-200 mb-2">Prénom *</label>
-      <input type="text" id="prenom" required class="w-full px-4 py-3 rounded-lg bg-white/20 border border-white/30 text-white placeholder-white/50" placeholder="Marie">
-    </div>
-
-    <div>
-      <label class="block text-purple-200 mb-2">Date de naissance *</label>
-      <input type="date" id="dob" required class="w-full px-4 py-3 rounded-lg bg-white/20 border border-white/30 text-white placeholder-white/50">
-    </div>
-
-    <div>
-      <label class="block text-purple-200 mb-2">Votre question *</label>
-      <textarea id="question" required class="w-full px-4 py-3 rounded-lg bg-white/20 border border-white/30 text-white placeholder-white/50" placeholder="Posez votre question..."></textarea>
-    </div>
-
-    <button onclick="submitForm()" 
-      class="w-full py-4 bg-gradient-to-r from-purple-500 to-pink-500 rounded-xl font-bold text-white">
-      ✅ Envoyer ma demande
+<!-- SUCCESS -->
+<div id="success" class="hidden min-h-screen flex items-center justify-center p-4">
+  <div class="bg-white/10 backdrop-blur-lg rounded-2xl p-8 max-w-md text-center">
+    <div class="text-6xl mb-6">✅</div>
+    <h2 class="text-3xl font-bold mb-4">Demande reçue ! ✨</h2>
+    <p class="text-purple-200 mb-6">
+      Votre consultation a été enregistrée. Vous recevrez votre interprétation par email sous 24h.
+    </p>
+    <button onclick="goHome()" class="w-full px-6 py-3 bg-gradient-to-r from-purple-500 to-pink-500 rounded-lg font-semibold">
+      Retour à l'accueil
     </button>
   </div>
+</div>
 
-  <!-- Page Succès -->
-  <div id="success" class="hidden min-h-screen flex items-center justify-center p-4">
-    <div class="bg-white/10 backdrop-blur-lg rounded-2xl p-8 max-w-md text-center">
-      <div class="text-6xl mb-6">✅</div>
-      <h2 class="text-3xl font-bold mb-4">Demande reçue ! ✨</h2>
-      <p class="text-purple-200 mb-6">Vous recevrez votre interprétation par email sous 24h.</p>
-      <button onclick="showHome()" class="w-full px-6 py-3 bg-gradient-to-r from-purple-500 to-pink-500 rounded-lg font-semibold">
-        Retour à l'accueil
-      </button>
-    </div>
-  </div>
+<!-- JAVASCRIPT -->
+<script>
+  let currentOffer = {};
+  let paid = false;
 
-  <script>
-    function showHome() {
-      document.getElementById('home').classList.remove('hidden');
-      document.getElementById('payment-section').classList.add('hidden');
-      document.getElementById('consultation-form').classList.add('hidden');
-      document.getElementById('success').classList.add('hidden');
+  function showPage(pageId) {
+    ['home', 'form', 'success', 'admin-login', 'admin-dashboard'].forEach(id => {
+      document.getElementById(id).classList.add('hidden');
+    });
+    document.getElementById(pageId).classList.remove('hidden');
+  }
+
+  function goHome() { showPage('home'); }
+
+  function openForm(title, price, icon) {
+    currentOffer = { title, price, icon };
+    document.getElementById('form-icon').textContent = icon;
+    document.getElementById('offer-title').textContent = title;
+    document.getElementById('offer-price').textContent = price;
+    document.getElementById('paypal-price').textContent = price;
+    document.getElementById('paypal-item').value = `Tirage Tarot - ${title}`;
+    document.getElementById('paypal-amount').value = price.toFixed(2);
+
+    document.getElementById('contact-form').classList.add('opacity-50', 'pointer-events-none');
+    showPage('form');
+  }
+
+  function sendForm(e) {
+    e.preventDefault();
+    const transaction = document.getElementById('transaction').value.trim();
+    if (!transaction || !paid) {
+      alert("⚠️ Vous devez payer avec PayPal avant d'envoyer le formulaire.");
+      return;
     }
 
-    function showPayment() {
-      document.getElementById('home').classList.add('hidden');
-      document.getElementById('payment-section').classList.remove('hidden');
-    }
+    const prenom = document.getElementById('prenom').value;
+    const email = document.getElementById('email').value;
+    const birthdate = document.getElementById('birthdate').value;
+    const question = document.getElementById('question').value;
 
-    function paid() {
-      // Marque paiement effectué
-      localStorage.setItem('paid', 'true');
+    // Envoi par mail via mailto
+    const subject = encodeURIComponent(`Nouvelle consultation - ${currentOffer.title}`);
+    const body = encodeURIComponent(
+      `Prénom: ${prenom}\nEmail: ${email}\nDate de naissance: ${birthdate}\nQuestion: ${question}\nOffre: ${currentOffer.title} - ${currentOffer.price}€\nTransaction PayPal: ${transaction}`
+    );
+    window.location.href = `mailto:selenevoyance14@gmail.com?subject=${subject}&body=${body}`;
 
-      // Affiche le formulaire et masque PayPal
-      document.getElementById('payment-section').classList.add('hidden');
-      document.getElementById('consultation-form').classList.remove('hidden');
-    }
+    document.getElementById('contact-form').reset();
+    showPage('success');
+  }
 
-    function submitForm() {
-      if(localStorage.getItem('paid') !== 'true') {
-        alert("Veuillez d'abord payer avec PayPal !");
-        return;
-      }
+  document.getElementById('paypal-form').addEventListener('submit', () => {
+    setTimeout(() => {
+      paid = true;
+      const form = document.getElementById('contact-form');
+      form.classList.remove('opacity-50', 'pointer-events-none');
+    }, 1000);
+  });
+</script>
 
-      const consultation = {
-        prenom: document.getElementById('prenom').value,
-        dob: document.getElementById('dob').value,
-        question: document.getElementById('question').value,
-        date: new Date().toLocaleString('fr-FR')
-      };
-
-      let consultations = JSON.parse(localStorage.getItem('consultations') || '[]');
-      consultations.push(consultation);
-      localStorage.setItem('consultations', JSON.stringify(consultations));
-
-      // Reset
-      document.getElementById('consultation-form').reset();
-      localStorage.removeItem('paid');
-
-      // Page succès
-      document.getElementById('consultation-form').classList.add('hidden');
-      document.getElementById('success').classList.remove('hidden');
-    }
-  </script>
 </body>
 </html>
-
