@@ -20,47 +20,40 @@
 
 <!-- ACCUEIL -->
 <div id="home" class="container mx-auto px-4 py-16 text-center">
-  <h1 class="text-5xl md:text-6xl font-bold gradient-text mb-6">
-    ✨ Sélénaïs Voyance ✨
-  </h1>
-  <p class="text-purple-200 italic mb-12">
-    Tirages du Tarot de Marseille – Guidance intuitive
-  </p>
+  <h1 class="text-5xl md:text-6xl font-bold gradient-text mb-6">✨ Sélénaïs Voyance ✨</h1>
+  <p class="text-purple-200 italic mb-12">Tarot de Marseille – Guidance intuitive</p>
 
   <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
 
-    <!-- OFFRE 1 -->
-    <div class="bg-white/10 backdrop-blur-lg rounded-2xl p-8">
+    <div class="bg-white/10 rounded-2xl p-8">
       <div class="text-6xl mb-4">🔮</div>
       <h2 class="text-2xl font-bold mb-2">Question Oui / Non</h2>
-      <p class="text-purple-200 mb-6">Une réponse claire à une question précise</p>
+      <p class="text-purple-200 mb-6">Réponse claire et directe</p>
       <div class="text-4xl font-bold text-yellow-300 mb-6">5 €</div>
       <button onclick="openForm('Question Oui / Non', 5)"
-        class="w-full py-3 rounded-xl bg-gradient-to-r from-purple-500 to-pink-500 font-bold">
+        class="w-full py-3 bg-gradient-to-r from-purple-500 to-pink-500 rounded-xl font-bold">
         Je commande
       </button>
     </div>
 
-    <!-- OFFRE 2 -->
-    <div class="bg-white/10 backdrop-blur-lg rounded-2xl p-8">
+    <div class="bg-white/10 rounded-2xl p-8">
       <div class="text-6xl mb-4">🌙</div>
       <h2 class="text-2xl font-bold mb-2">Tirage 3 Cartes</h2>
       <p class="text-purple-200 mb-6">Passé – Présent – Futur</p>
       <div class="text-4xl font-bold text-yellow-300 mb-6">10 €</div>
       <button onclick="openForm('Tirage 3 Cartes', 10)"
-        class="w-full py-3 rounded-xl bg-gradient-to-r from-purple-500 to-pink-500 font-bold">
+        class="w-full py-3 bg-gradient-to-r from-purple-500 to-pink-500 rounded-xl font-bold">
         Je commande
       </button>
     </div>
 
-    <!-- OFFRE 3 -->
-    <div class="bg-white/10 backdrop-blur-lg rounded-2xl p-8 border border-yellow-400/50">
+    <div class="bg-white/10 rounded-2xl p-8 border border-yellow-400/50">
       <div class="text-6xl mb-4">✨</div>
       <h2 class="text-2xl font-bold mb-2">Consultation Complète</h2>
-      <p class="text-purple-200 mb-6">Lecture approfondie et personnalisée</p>
+      <p class="text-purple-200 mb-6">Lecture approfondie</p>
       <div class="text-4xl font-bold text-yellow-300 mb-6">20 €</div>
       <button onclick="openForm('Consultation Complète', 20)"
-        class="w-full py-3 rounded-xl bg-gradient-to-r from-yellow-400 to-orange-500 text-purple-900 font-bold">
+        class="w-full py-3 bg-gradient-to-r from-yellow-400 to-orange-500 text-purple-900 rounded-xl font-bold">
         Je commande
       </button>
     </div>
@@ -70,50 +63,60 @@
 
 <!-- FORMULAIRE -->
 <div id="form" class="hidden container mx-auto px-4 py-16 max-w-xl">
-  <button onclick="goHome()" class="mb-6 text-purple-200 hover:text-white">← Retour</button>
+  <button onclick="goHome()" class="mb-6 text-purple-200">← Retour</button>
 
-  <div class="bg-white/10 backdrop-blur-lg rounded-2xl p-8">
+  <div class="bg-white/10 rounded-2xl p-8">
     <h2 class="text-3xl font-bold text-center mb-2" id="offer-title"></h2>
-    <p class="text-center text-purple-200 mb-8">
-      Prix : <span id="offer-price"></span> €
+    <p class="text-center text-purple-200 mb-6">
+      Montant à régler : <span id="offer-price"></span> €
     </p>
 
+    <!-- PAYPAL -->
+    <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank" class="mb-8">
+      <input type="hidden" name="cmd" value="_xclick">
+      <input type="hidden" name="business" value="TON_EMAIL_PAYPAL@EMAIL.COM">
+      <input type="hidden" name="item_name" id="paypal-item">
+      <input type="hidden" name="amount" id="paypal-amount">
+      <input type="hidden" name="currency_code" value="EUR">
+      <button type="submit"
+        class="w-full py-4 bg-blue-600 hover:bg-blue-700 rounded-xl font-bold">
+        💳 Payer avec PayPal
+      </button>
+    </form>
+
+    <div class="border-t border-white/20 my-6"></div>
+
     <form onsubmit="sendForm(event)" class="space-y-4">
-
       <div>
-        <label class="block mb-1 text-purple-200">Prénom *</label>
-        <input required type="text"
-          class="w-full px-4 py-3 rounded-lg bg-white/20 border border-white/30 text-white"
-          placeholder="Ex : Nathalie">
+        <label class="block text-purple-200">Prénom *</label>
+        <input required class="w-full px-4 py-3 bg-white/20 rounded-lg text-white">
       </div>
 
       <div>
-        <label class="block mb-1 text-purple-200">Date de naissance *</label>
-        <input required type="date"
-          class="w-full px-4 py-3 rounded-lg bg-white/20 border border-white/30 text-white">
+        <label class="block text-purple-200">Date de naissance *</label>
+        <input type="date" required class="w-full px-4 py-3 bg-white/20 rounded-lg text-white">
       </div>
 
       <div>
-        <label class="block mb-1 text-purple-200">Votre question *</label>
+        <label class="block text-purple-200">Votre question *</label>
         <textarea required rows="4"
-          class="w-full px-4 py-3 rounded-lg bg-white/20 border border-white/30 text-white"
-          placeholder="Posez votre question ici..."></textarea>
+          class="w-full px-4 py-3 bg-white/20 rounded-lg text-white"></textarea>
       </div>
 
       <button type="submit"
-        class="w-full py-4 rounded-xl bg-gradient-to-r from-purple-500 to-pink-500 font-bold">
+        class="w-full py-4 bg-gradient-to-r from-purple-500 to-pink-500 rounded-xl font-bold">
         📤 Envoyer ma demande
       </button>
-
     </form>
   </div>
 </div>
 
-<!-- JS -->
 <script>
   function openForm(title, price) {
     document.getElementById('offer-title').textContent = title;
     document.getElementById('offer-price').textContent = price;
+    document.getElementById('paypal-item').value = "Consultation Tarot - " + title;
+    document.getElementById('paypal-amount').value = price.toFixed(2);
     document.getElementById('home').classList.add('hidden');
     document.getElementById('form').classList.remove('hidden');
   }
@@ -125,7 +128,7 @@
 
   function sendForm(e) {
     e.preventDefault();
-    alert("✨ Merci ! Votre demande a bien été envoyée.");
+    alert("✨ Merci ! N’oubliez pas d’effectuer le paiement PayPal avant l’envoi.");
     goHome();
   }
 </script>
